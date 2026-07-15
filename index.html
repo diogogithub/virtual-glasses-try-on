@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071018" />
+    <meta name="description" content="Private, on-device virtual glasses try-on with live face tracking." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>Virtual Glasses</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Virtual Glasses home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 28"><path d="M3 11h5m48 0h5M25 12c4-3 10-3 14 0"/><rect x="8" y="5" width="18" height="15" rx="7"/><rect x="38" y="5" width="18" height="15" rx="7"/></svg>
+          </span>
+          <span><strong>Virtual Glasses</strong><small>on-device try-on</small></span>
+        </a>
+        <button id="settings-button" class="icon-button" type="button" aria-label="Open fit controls" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M6 14v6"/></svg>
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section id="stage" class="stage" aria-label="Live camera try-on">
+          <video id="camera" autoplay muted playsinline></video>
+
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <svg viewBox="0 0 160 120">
+                <path class="head" d="M80 13c30 0 48 23 48 53 0 27-19 44-48 44S32 93 32 66C32 36 50 13 80 13Z"/>
+                <path class="glasses" d="M26 56h12m84 0h12M68 58c7-5 17-5 24 0M39 47h30v24H39zM91 47h30v24H91z"/>
+              </svg>
+            </div>
+            <p class="eyebrow">Live face tracking</p>
+            <h1>Try frames that follow your face.</h1>
+            <p>The camera stays on this device. Move and turn your head—the glasses remain aligned in real time.</p>
+            <button id="start-button" class="primary-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11a3 3 0 0 1 3 3v7H4zM18 11l3-2v7l-3-2"/></svg>
+              Enable camera
+            </button>
+            <p id="permission-help" class="permission-help" hidden></p>
+          </div>
+
+          <div id="live-ui" class="live-ui" hidden>
+            <div id="glasses-back" class="glasses-overlay glasses-back" aria-hidden="true"></div>
+            <canvas id="occlusion-canvas" aria-hidden="true"></canvas>
+            <div id="glasses-front" class="glasses-overlay glasses-front" aria-hidden="true"></div>
+            <canvas id="debug-canvas" aria-hidden="true"></canvas>
+
+            <div class="live-badge"><span></span><span id="tracking-label">Looking for a face</span></div>
+            <div class="camera-actions">
+              <button id="switch-camera" class="stage-button" type="button" aria-label="Switch camera">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h2l1-2h4l1 2h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3Z"/><path d="M9 13a3 3 0 1 0 5-2m1 0v3h-3"/></svg>
+              </button>
+              <button id="stop-button" class="stage-button" type="button" aria-label="Stop camera">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="catalogue" aria-label="Frame catalogue">
+          <div class="catalogue-heading">
+            <div><p class="eyebrow">Frame collection</p><h2>Choose your look</h2></div>
+            <span id="performance" class="performance" aria-live="polite"></span>
+          </div>
+          <div id="frame-list" class="frame-list" role="radiogroup" aria-label="Glasses style"></div>
+          <p class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2M5 10h14v10H5z"/></svg> Face processing runs locally. No image is uploaded or saved.</p>
+        </aside>
+      </main>
+
+      <div id="settings-backdrop" class="settings-backdrop" hidden></div>
+      <aside id="settings-panel" class="settings-panel" aria-label="Fit controls" aria-hidden="true">
+        <div class="panel-heading"><div><p class="eyebrow">Calibration</p><h2>Adjust the fit</h2></div><button id="settings-close" class="icon-button" type="button" aria-label="Close fit controls"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <label class="range-row"><span><strong>Frame width</strong><output id="fit-output">100%</output></span><input id="fit-range" type="range" min="80" max="125" value="100" /></label>
+        <label class="range-row"><span><strong>Vertical position</strong><output id="vertical-output">0</output></span><input id="vertical-range" type="range" min="-20" max="20" value="0" /></label>
+        <label class="toggle-row"><span><strong>Show landmarks</strong><small>Useful while calibrating tracking</small></span><input id="debug-toggle" type="checkbox" /></label>
+        <button id="reset-fit" class="secondary-button" type="button">Reset calibration</button>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

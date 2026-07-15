@@ -1,0 +1,2 @@
+rootProject.name = "gl.asses"
+include ':app'

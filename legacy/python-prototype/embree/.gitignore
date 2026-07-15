@@ -1,0 +1,7 @@
+build/
+embree-4.0.1.x86_64.linux/
+embree-4.0.1.x86_64.linux.tar.gz
+__pycache__/
+libray.so
+*.class
+embree

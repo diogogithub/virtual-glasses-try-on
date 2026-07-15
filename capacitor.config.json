@@ -1,0 +1,12 @@
+{
+  "appId": "site.diogo.virtualglasses",
+  "appName": "Virtual Glasses",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#071018"
+  }
+}
